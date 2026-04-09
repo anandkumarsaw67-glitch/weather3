@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <meta name="description" content="Modern minimalistic weather web application.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light bg-default">
+    <div class="app-container">
+        <!-- Header / Navigation -->
+        <header class="header">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="location-input" placeholder="Search for a city..." autocomplete="off">
+                <ul id="search-suggestions" class="suggestions-list hidden"></ul>
+            </div>
+            <div class="controls">
+                <button id="current-location-btn" class="control-btn tooltip" aria-label="Current Location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span class="tooltip-text">My Location</span>
+                </button>
+                <button id="unit-toggle-btn" class="control-btn tooltip" aria-label="Toggle Unit">
+                    <span id="unit-display">°C</span>
+                    <span class="tooltip-text">Celsius/Fahrenheit</span>
+                </button>
+                <button id="theme-toggle-btn" class="control-btn tooltip" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    <span class="tooltip-text">Toggle Theme</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div id="error-message" class="error-message hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p id="error-text">Failed to fetch weather data.</p>
+            </div>
+
+            <!-- Current Weather Main Card -->
+            <section class="current-weather highlight-card hidden" id="current-weather">
+                <div class="weather-header">
+                    <div>
+                        <h1 id="city-name" class="city-name">Loading...</h1>
+                        <p id="date-time" class="date-time">--</p>
+                    </div>
+                    <div class="weather-main-icon" id="main-weather-icon">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                </div>
+                
+                <div class="weather-body">
+                    <div class="temp-display">
+                        <span id="temperature" class="temperature">--</span><span class="unit-symbol" id="main-unit-symbol">°C</span>
+                    </div>
+                    <p id="weather-description" class="weather-description">--</p>
+                </div>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span id="humidity">--%</span>
+                        <span class="detail-label">Humidity</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <span id="wind-speed">--</span>
+                        <span class="detail-label">Wind</span>
+                    </div>
+                    <div class="detail-item tooltip">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <span id="feels-like">--°</span>
+                        <span class="detail-label">Feels Like</span>
+                    </div>
+                </div>
+                
+                <button id="save-location-btn" class="save-location-btn">
+                    <i class="fa-regular fa-bookmark" id="save-icon"></i> <span id="save-text">Save Location</span>
+                </button>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast-section hidden" id="forecast-section">
+                <h2 class="section-title">5-Day Forecast</h2>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast items injected via JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Saved Locations -->
+        <aside class="saved-locations-section">
+            <h2 class="section-title">Saved Locations</h2>
+            <div class="saved-locations-grid" id="saved-locations-grid">
+                <!-- Location cards injected via JS -->
+            </div>
+            <p id="no-saved-msg" class="no-saved-msg">No saved locations yet.</p>
+        </aside>
+    </div>
+
+    <!-- Include Google Places API if you have a key -->
+    <!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script> -->
+    <script src="script.js"></script>
+</body>
+</html>
